@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day! 💝</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/heart.gif" type="image/gif">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Hearts Animation -->
+    <div class="hearts-bg"></div>
+    
+    <!-- Page 1: Landing with Password -->
+    <div class="page active" id="page1">
+        <div class="container">
+            <div class="landing-content">
+                <div class="letter-envelope">
+                    <div class="envelope">
+                        <div class="flap"></div>
+                        <div class="body"></div>
+                    </div>
+                    <img src="images/heart.gif" class="envelope-heart" alt="heart">
+                </div>
+                <h1 class="welcome-title">Happy Valentine's Day! 💌</h1>
+                <p class="welcome-text">
+                    Halo Sayangg! Ada yang spesial nih buat kamu hari ini...<br>
+                    Tapi sebelumnya, masukkan password dulu yaa~
+                </p>
+                <div class="password-box">
+                    <input type="text" id="passwordInput" placeholder="Masukkan password...">
+                    <button onclick="checkPassword()" class="btn-enter">Masuk</button>
+                </div>
+                <p class="hint-text">Psst... passwordnya: <span class="password-hint">Tanggal jadian kitaa</span></p>
+            </div>
+            <div class="copyright">Made by Ilham gantengg</div>
+        </div>
+    </div>
+
+    <!-- Page 2: Introduction Question -->
+    <div class="page" id="page2">
+        <div class="container">
+            <img src="images/AshSnow.gif" alt="cute" class="page-img">
+            <h1 class="page-title">Eh tau gak?</h1>
+            <p class="page-text">
+                Udah tanggal 14 Februari nih... Valentine's Day! 🌹<br>
+                Kamu Sayangg aku tidakkkkk?
+            </p>
+            <div class="buttons">
+                <button class="btn btn-wrong" onclick="handleWrongAnswer()">biasaa ajaa</button>
+                <button class="btn btn-right" onclick="goToPage(3)">sayangg dongg</button>
+            </div>
+            <div class="copyright">Made by Ilham gantengg</div>
+        </div>
+    </div>
+
+    <!-- Page 3: Transition to Gift -->
+    <div class="page" id="page3">
+        <div class="container">
+            <img src="images/heart.gif" alt="cute" class="page-img">
+            <h1 class="page-title">Tuhkan! 😏✨</h1>
+            <p class="page-text">
+                Kok pilih yang biasa ajaa... kamu ga sayang aku yaa?,<br>
+                HAHAHA becandaa <strong>MAKASIHHH YA UDAHH SAYANGG SAMA AKUUU</strong>
+            </p>
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="goToPage(4)">Lanjutt yaaa! 👀</button>
+            </div>
+            <div class="copyright">Made  by Ilham gantengg</div>
+        </div>
+    </div>
+
+    <!-- Page 4: Gift Box (Photo Collage Ready) -->
+    <div class="page" id="page4">
+        <div class="container">
+            <h1 class="page-title">Hadiah Pertama! 🎁</h1>
+            <p class="page-text">Klik tombol Ready untuk buka hadiahnya~</p>
+            
+            <div class="gift-box-container" id="giftBoxContainer">
+                <div class="gift-box" onclick="openGiftBox()">
+                    <div class="box-lid"></div>
+                    <div class="box-body"></div>
+                    <div class="ribbon ribbon-vertical"></div>
+                    <div class="ribbon ribbon-horizontal"></div>
+                    <div class="bow"></div>
+                </div>
+                <button class="btn btn-primary ready-btn" onclick="openGiftBox()">Ready! 🎀</button>
+            </div>
+
+            <!-- Photo Album (Hidden Initially) -->
+            <div class="photo-album" id="photoAlbum" style="display: none;">
+                <div class="album-header">
+                    <h2>✨ Ehh gess, liat ada cewek CANTIKKKK bangeeettt! ✨</h2>
+                    <p>Swipe untuk lihat lebih banyak~</p>
+                </div>
+                <div class="photo-grid" id="photoGrid">
+                    <!-- Photos will be loaded here -->
+                </div>
+                <button class="btn btn-primary" onclick="goToPage(5)" style="margin-top: 30px;">
+                    Lanjut ke Hadiah Kedua! 💝
+                </button>
+            </div>
+            
+            <div class="copyright">Made by Ilham gantengg</div>
+        </div>
+    </div>
+
+    <!-- Page 5: Surprise Intro -->
+    <div class="page" id="page5">
+        <div class="container">
+            <img src="images/Hugging.gif" alt="hug" class="page-img">
+            <h1 class="page-title sparkle">Eitss... Masih ada lagi nih! 🎉</h1>
+            <p class="page-text">
+                Kejutan spesial dari Ilham buat kamu...<br>
+                Siap-siap ya, ini yang paling istimewa! 💖
+            </p>
+            <div class="buttons">
+                <button class="btn btn-primary pulse-btn" onclick="goToPage(6)">
+                    Buka Kejutan! ✨
+                </button>
+            </div>
+            <div class="copyright">Made by Ilham gantengg</div>
+        </div>
+    </div>
+
+    <!-- Page 6: Interactive Blooming Flower -->
+    <div class="page" id="page6">
+        <div class="container">
+            <h1 class="page-title flower-title">🌸 Bunga Spesial untuk Kamu 🌸</h1>
+            <p class="page-text flower-instruction">
+                Klik bunga ini untuk melihat keajaiban! ✨
+            </p>
+            
+            <div class="flower-container" id="flowerContainer">
+                <svg class="flower-svg" viewBox="0 0 200 200" width="300" height="300">
+                    <!-- Stem -->
+                    <path class="stem" d="M 100 200 Q 95 150 100 100" stroke="#4CAF50" stroke-width="3" fill="none"/>
+                    <ellipse class="leaf leaf-1" cx="90" cy="140" rx="15" ry="8" fill="#66BB6A"/>
+                    <ellipse class="leaf leaf-2" cx="110" cy="160" rx="15" ry="8" fill="#66BB6A"/>
+                    
+                    <!-- Flower Petals -->
+                    <g class="petals">
+                        <ellipse class="petal petal-1" cx="100" cy="60" rx="20" ry="35" fill="#FF6B9D" transform="rotate(0 100 100)"/>
+                        <ellipse class="petal petal-2" cx="100" cy="60" rx="20" ry="35" fill="#FF6B9D" transform="rotate(45 100 100)"/>
+                        <ellipse class="petal petal-3" cx="100" cy="60" rx="20" ry="35" fill="#FF6B9D" transform="rotate(90 100 100)"/>
+                        <ellipse class="petal petal-4" cx="100" cy="60" rx="20" ry="35" fill="#FF6B9D" transform="rotate(135 100 100)"/>
+                        <ellipse class="petal petal-5" cx="100" cy="60" rx="20" ry="35" fill="#FFC0CB" transform="rotate(180 100 100)"/>
+                        <ellipse class="petal petal-6" cx="100" cy="60" rx="20" ry="35" fill="#FFC0CB" transform="rotate(225 100 100)"/>
+                        <ellipse class="petal petal-7" cx="100" cy="60" rx="20" ry="35" fill="#FFC0CB" transform="rotate(270 100 100)"/>
+                        <ellipse class="petal petal-8" cx="100" cy="60" rx="20" ry="35" fill="#FFC0CB" transform="rotate(315 100 100)"/>
+                    </g>
+                    
+                    <!-- Center -->
+                    <circle class="flower-center" cx="100" cy="100" r="15" fill="#FFD700"/>
+                </svg>
+            </div>
+
+            <div class="flower-message" id="flowerMessage">
+                <p class="romantic-text">
+                    "Seperti bunga ini yang mekar dengan indah,<br>
+                    Semoga hari Valentine kamu juga penuh kebahagiaan! 🌸💕<br><br>
+                    Makasih yaa sayangg udahh hadir dihidup akuu.<br>
+                    Maaf kalo akuu banyak salahh selama kita pacarann.<br><br>
+                    jujur itu bukan karna disengaja maupun disengaja,tetap sama akuu terus yaa.<br><br>
+                    You deserve all the happiness in the world! ✨"
+                </p>
+            </div>
+
+            <button class="btn btn-primary" onclick="goToPage(7)" style="margin-top: 30px;">
+                Lanjut! 💌
+            </button>
+            
+            <div class="copyright">Made by Ilham gantengg</div>
+        </div>
+    </div>
+
+    <!-- Page 7: Feedback Form -->
+    <div class="page" id="page7">
+        <div class="container">
+            <img src="images/kisses.gif" alt="kisses" class="page-img">
+            <h1 class="page-title">Sebelum kita akhiri... 💭</h1>
+            <p class="page-text">
+                Boleh minta pesan kamu untuk Ilham gak tentang semua ini?<br>
+                Gimana perasaan kamu setelah lihat ini? Cerita dong! 🥰
+            </p>
+            
+            <div class="feedback-form">
+                <textarea 
+                    id="feedbackMessage" 
+                    placeholder="Tulis pesan kamu di sini... (cerita apa aja boleh!)"
+                    rows="6"
+                ></textarea>
+                <button class="btn btn-primary" onclick="sendFeedback()">
+                    Kirim ke Ilham! 💌
+                </button>
+            </div>
+            
+            <div class="copyright">Made by Ilham gantengg</div>
+        </div>
+    </div>
+
+    <!-- Page 8: Thank You -->
+    <div class="page" id="page8">
+        <div class="container">
+            <div class="thankyou-animation">
+                <h1 class="thankyou-title">Terima Kasih Maniss! 💖</h1>
+                <div class="confetti-container" id="confettiContainer"></div>
+            </div>
+            <img src="images/Hugging.gif" alt="thank you" class="page-img">
+            <p class="page-text final-text">
+                Pesanmu udah diterima! 📬<br>
+                Semoga Valentine kamu menyenangkan ya!<br>
+                See you soon! 😊✨
+            </p>
+            <div class="copyright">Made by ilham gantengg</div>
+        </div>
+    </div>
+
+    <!-- Audio Players -->
+    <audio id="bgMusic1" loop>
+        <source src="music/landing.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bgMusic2" loop>
+        <source src="music/photos.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bgMusic3" loop>
+        <source src="music/flower.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
